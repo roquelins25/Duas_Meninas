@@ -1,0 +1,100 @@
+{
+  "name": "Custom",
+  "textClasses": {
+    "label": {
+      "color": "#000000",
+      "fontSize": 8
+    },
+    "title": {
+      "color": "#000000",
+      "fontFace": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
+      "fontSize": 10
+    },
+    "header": {
+      "fontSize": 10
+    }
+  },
+  "dataColors": [
+    "#C10404",
+    "#54545B",
+    "#6DD8C8",
+    "#1A5EDD",
+    "#E044A7",
+    "#744EC2",
+    "#D9B300",
+    "#D64550"
+  ],
+  "bad": "#830707",
+  "neutral": "#E9C46A",
+  "good": "#65B130",
+  "minimum": "#C0C0C0",
+  "center": "#E9C46A",
+  "maximum": "#1A5EDD",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "transparency": 100
+          }
+        ],
+        "outspacePane": [
+          {
+            "transparency": 100,
+            "foregroundColor": {
+              "solid": {
+                "color": "#000000"
+              }
+            },
+            "titleSize": 8,
+            "headerSize": 10
+          }
+        ],
+        "filterCard": [
+          {
+            "$id": "Applied",
+            "backgroundColor": {
+              "solid": {
+                "color": "#F3F2F1"
+              }
+            },
+            "foregroundColor": {
+              "solid": {
+                "color": "#000000"
+              }
+            },
+            "transparency": 100
+          },
+          {
+            "$id": "Available",
+            "backgroundColor": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "foregroundColor": {
+              "solid": {
+                "color": "#000000"
+              }
+            },
+            "transparency": 100
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 100
+          }
+        ]
+      }
+    }
+  }
+}

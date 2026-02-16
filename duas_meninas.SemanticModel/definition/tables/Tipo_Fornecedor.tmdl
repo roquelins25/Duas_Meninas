@@ -1,0 +1,37 @@
+table Tipo_Fornecedor
+	lineageTag: 47ef02a9-e916-4bcd-914e-eee87eda942c
+
+	column Cód
+		dataType: int64
+		formatString: 0
+		lineageTag: b6b26e9c-2434-461e-a8c1-2b446246248d
+		summarizeBy: none
+		sourceColumn: Cód
+
+		annotation SummarizationSetBy = Automatic
+
+	column NomTipo
+		dataType: string
+		lineageTag: 07777eb8-d6dd-4e36-8296-e09b7a22d2d5
+		summarizeBy: none
+		sourceColumn: NomTipo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Tipo_Fornecedor = m
+		mode: import
+		queryGroup: Dimensao
+		source =
+				let
+				    Fonte = Dados,
+				    #"Outras Colunas Removidas" = Table.SelectColumns(Fonte,{"Cód"}),
+				    #"Duplicatas Removidas" = Table.Distinct(#"Outras Colunas Removidas"),
+				    #"Linhas Classificadas" = Table.Sort(#"Duplicatas Removidas",{{"Cód", Order.Ascending}}),
+				    #"Coluna Condicional Adicionada" = Table.AddColumn(#"Linhas Classificadas", "NomTipo", each if [Cód] = 0 then "Terceiros" else if [Cód] = 1 then "Sítio para abate" else "Tipo Não Especificado")
+				in
+				    #"Coluna Condicional Adicionada"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

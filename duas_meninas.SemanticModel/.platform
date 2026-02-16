@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "duas_meninas"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "b72f904d-0863-477d-b0b4-c2114e24e757"
+  }
+}

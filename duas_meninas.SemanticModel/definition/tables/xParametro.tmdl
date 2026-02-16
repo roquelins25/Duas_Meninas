@@ -1,0 +1,51 @@
+table xParametro
+	lineageTag: 1d570e00-c7b3-429c-afeb-e80bb9c944d6
+
+	column xParametro
+		lineageTag: 58f28935-9a85-4442-9895-86afbe0407df
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'xParametro Pedido'
+
+		relatedColumnDetails
+			groupByColumn: 'xParametro Campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'xParametro Campos'
+		isHidden
+		lineageTag: 6b68b0d5-881c-46f3-b0a5-e1a5cd7fe669
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'xParametro Pedido'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'xParametro Pedido'
+		isHidden
+		formatString: 0
+		lineageTag: 8382ef63-bfc9-44bf-8420-54ba47b8a931
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition xParametro = calculated
+		mode: import
+		source =
+				{
+				    ("$ Receita", NAMEOF('_Medidas'[$ Receita]), 0),
+				    ("$ Custos sobre Vendas", NAMEOF('_Medidas'[$ Custos sobre Vendas]), 1),
+				    ("$ MC", NAMEOF('_Medidas'[$ MC]), 2),
+				    ("$ Miudos", NAMEOF('_Medidas'[$ Miudos]), 3),
+				    ("$ MC com Miudos", NAMEOF('_Medidas'[$ MC com Miudos]), 4)
+				}
+
+	annotation PBI_Id = 0cf469d6d8524f43b289f67154664db3
+

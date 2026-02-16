@@ -1,0 +1,151 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 620,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 114,
+            "y": 22.78125
+          },
+          "nodeIndex": "Clientes",
+          "nodeLineageTag": "825ecdf1-6313-4282-9899-b4a765585556",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 447,
+            "y": 202.78125
+          },
+          "nodeIndex": "Dados",
+          "nodeLineageTag": "3a24c970-aa08-452d-aaba-f0689a25e65e",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 754,
+            "y": 532.78125
+          },
+          "nodeIndex": "CALENDARIO DAX",
+          "nodeLineageTag": "bbeb6469-4728-40a3-8c9f-9011f8b43666",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 125,
+            "y": 340.78125
+          },
+          "nodeIndex": "_Medidas",
+          "nodeLineageTag": "46c9b897-610d-4a8e-847b-6dff63cd17be",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 748,
+            "y": 60.78125
+          },
+          "nodeIndex": "Tipo",
+          "nodeLineageTag": "90c31d29-afc5-47ec-b15f-a61159c8e35b",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1008,
+            "y": 60.78125
+          },
+          "nodeIndex": "Tipo_Fornecedor",
+          "nodeLineageTag": "47ef02a9-e916-4bcd-914e-eee87eda942c",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1178,
+            "y": 297.28125
+          },
+          "nodeIndex": "xParametro",
+          "nodeLineageTag": "1d570e00-c7b3-429c-afeb-e80bb9c944d6",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1348,
+            "y": 319.03125
+          },
+          "nodeIndex": "DataAtualizacao",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1518,
+            "y": 255.65625
+          },
+          "nodeIndex": "xSenha",
+          "nodeLineageTag": "f3cdf78e-7266-4dcf-9d1b-1cf30cdd5e1b",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1688,
+            "y": 298.59375
+          },
+          "nodeIndex": "TB_Senha",
+          "nodeLineageTag": "65cd9f1a-55ef-419c-aa7e-1903c14083d1",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas as tabelas",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas as tabelas",
+  "defaultDiagram": "Todas as tabelas"
+}
