@@ -2817,7 +2817,7 @@
                 "Definition": {
                   "Binding": {
                     "ConceptualEntity": "_Medidas",
-                    "ConceptualProperty": "% Boi"
+                    "ConceptualProperty": "% Com Miudos"
                   }
                 },
                 "State": "Generated",
@@ -7731,6 +7731,7 @@
             "isDataTypeInferred": true,
             "isNameInferred": true,
             "lineageTag": "69e8c544-5e5b-4dcd-9bc5-9678d8cce2f9",
+            "sortByColumn": "Mês",
             "sourceColumn": "[Nome do Mês]",
             "summarizeBy": "none",
             "type": "calculatedTableColumn"
@@ -8107,7 +8108,7 @@
             "lineageTag": "1692933a-cef9-4faa-81a0-96b64394573d"
           },
           {
-            "name": "% Boi",
+            "name": "% Com Miudos",
             "expression": [
               "",
               "// Divide MC com Miudos vs Receita",
@@ -8124,7 +8125,8 @@
               "CALCULATE(",
               "    [$ Receita],",
               "    ALL( Dados ),",
-              "    VALUES( 'CALENDARIO DAX'[Ano-Mes] )",
+              "    VALUES( 'CALENDARIO DAX'[Ano-Mes] ),",
+              "    VALUES( 'CALENDARIO DAX'[SemanaAno] )",
               ")",
               "",
               "RETURN",
@@ -8179,6 +8181,19 @@
             ],
             "formatString": "0.00%;-0.00%;0.00%",
             "lineageTag": "8ea63bb2-8c8f-4cf2-98c9-b5aa41222d14"
+          },
+          {
+            "name": "MAXSemana",
+            "expression": [
+              "",
+              "// Semana Maxima Selecionada",
+              "CALCULATE(",
+              "    MAX( 'CALENDARIO DAX'[SemanaAno] ),",
+              "    ALLSELECTED( 'CALENDARIO DAX'[SemanaAno] )",
+              ")"
+            ],
+            "formatString": "0",
+            "lineageTag": "2c4e3541-15b5-48fd-99a7-d05c60181f99"
           }
         ],
         "partitions": [

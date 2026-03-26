@@ -159,7 +159,7 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "% Boi"
+                  "Property": "% Com Miudos"
                 }
               },
               "queryRef": "_Medidas.% Boi",
@@ -416,7 +416,7 @@
                 "Entity": "_Medidas"
               }
             },
-            "Property": "% Boi"
+            "Property": "% Com Miudos"
           }
         },
         "type": "Advanced"
