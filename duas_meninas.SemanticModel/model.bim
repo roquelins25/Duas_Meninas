@@ -3144,7 +3144,7 @@
                 "Definition": {
                   "Binding": {
                     "ConceptualEntity": "_Medidas",
-                    "ConceptualProperty": "# Rotulos Graficos"
+                    "ConceptualProperty": "# Rotulos Graficos Receita"
                   }
                 },
                 "State": "Generated",
@@ -8034,7 +8034,7 @@
             "lineageTag": "c594024a-154e-41df-bcc5-dacab348580e"
           },
           {
-            "name": "# Rotulos Graficos",
+            "name": "# Rotulos Graficos Receita",
             "expression": [
               "",
               "[$ Receita]"
@@ -8194,6 +8194,22 @@
             ],
             "formatString": "0",
             "lineageTag": "2c4e3541-15b5-48fd-99a7-d05c60181f99"
+          },
+          {
+            "name": "# Rotulo grafico Miudos",
+            "expression": [
+              "",
+              "[$ MC com Miudos]"
+            ],
+            "formatStringDefinition": {
+              "expression": [
+                "VAR vSelect = SELECTEDMEASURE()",
+                "VAR vFuncao =  fxFormatNumber( vSelect )",
+                "RETURN",
+                "vFuncao"
+              ]
+            },
+            "lineageTag": "a00e51b7-a901-4689-8408-482ec7847e72"
           }
         ],
         "partitions": [

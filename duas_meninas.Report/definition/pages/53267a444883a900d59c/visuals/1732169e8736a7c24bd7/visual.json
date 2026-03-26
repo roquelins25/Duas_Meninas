@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "1732169e8736a7c24bd7",
   "position": {
     "x": 226.77165354330708,
@@ -219,7 +219,7 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "# Rotulos Graficos"
+                  "Property": "# Rotulos Graficos Receita"
                 }
               }
             }
