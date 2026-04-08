@@ -8,7 +8,7 @@
       },
       {
         "name": "PBI_QueryOrder",
-        "value": "[\"Tipo\",\"Clientes\",\"Dados\",\"_Medidas\",\"Tipo_Fornecedor\",\"DataAtualizacao\",\"TB_Senha\"]"
+        "value": "[\"Tipo\",\"Clientes\",\"Dados\",\"_Medidas\",\"Tipo_Fornecedor\",\"DataAtualizacao\",\"TB_Senha\",\"xPlanilha\"]"
       },
       {
         "name": "PBI_ProTooling",
@@ -6863,6 +6863,26 @@
       "returnErrorValuesAsNull": true
     },
     "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "expressions": [
+      {
+        "name": "xPlanilha",
+        "annotations": [
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navegação"
+          },
+          {
+            "name": "PBI_ResultType",
+            "value": "Text"
+          }
+        ],
+        "description": "Link da Planilha",
+        "expression": "\"https://docs.google.com/spreadsheets/d/e/2PACX-1vQUSjly5ENSmrCIp3tU7bFUuDjKY6zgv4OOiBvThznPAPinAP92IVhx9J-ZEfKerw/pub?output=xlsx\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]",
+        "kind": "m",
+        "lineageTag": "6462bb75-d340-4f37-8f1e-0fd342a78784",
+        "queryGroup": "Parametros"
+      }
+    ],
     "functions": [
       {
         "name": "fxFormatNumber",
@@ -6893,7 +6913,7 @@
         "annotations": [
           {
             "name": "PBI_QueryGroupOrder",
-            "value": "0"
+            "value": "1"
           }
         ],
         "folder": "Fato"
@@ -6902,10 +6922,19 @@
         "annotations": [
           {
             "name": "PBI_QueryGroupOrder",
-            "value": "1"
+            "value": "2"
           }
         ],
         "folder": "Dimensao"
+      },
+      {
+        "annotations": [
+          {
+            "name": "PBI_QueryGroupOrder",
+            "value": "0"
+          }
+        ],
+        "folder": "Parametros"
       }
     ],
     "relationships": [
@@ -7403,7 +7432,7 @@
             "source": {
               "expression": [
                 "let",
-                "    Fonte = Excel.Workbook(Web.Contents(\"https://docs.google.com/spreadsheets/d/e/2PACX-1vQymjUAwmzDIoZCgsvr8untVoc3tJhnfdG3hC7Y3UVjsXU0pkKzFQ3fIFChpIjs5w/pub?output=xlsx\"), null, true),",
+                "    Fonte = Excel.Workbook(Web.Contents(\"\"& xPlanilha &\"\"), null, true),",
                 "    Dados_Sheet = Fonte{[Item=\"Dados\",Kind=\"Sheet\"]}[Data],",
                 "    #\"Tipo Alterado\" = Table.TransformColumnTypes(Dados_Sheet,{{\"Column1\", type any}, {\"Column2\", type text}, {\"Column3\", type text}, {\"Column4\", type any}, {\"Column5\", type any}, {\"Column6\", type any}, {\"Column7\", type text}, {\"Column8\", type any}, {\"Column9\", type any}, {\"Column10\", type text}, {\"Column11\", type any}, {\"Column12\", type any}, {\"Column13\", type any}, {\"Column14\", type any}, {\"Column15\", type any}, {\"Column16\", type any}, {\"Column17\", type any}, {\"Column18\", type any}, {\"Column19\", type any}, {\"Column20\", type any}, {\"Column21\", type any}, {\"Column22\", type any}, {\"Column23\", type any}, {\"Column24\", type any}, {\"Column25\", type any}, {\"Column26\", type any}, {\"Column27\", type text}, {\"Column28\", type any}, {\"Column29\", type any}, {\"Column30\", type text}, {\"Column31\", type text}, {\"Column32\", type text}, {\"Column33\", type any}, {\"Column34\", type text}, {\"Column35\", type any}, {\"Column36\", type any}, {\"Column37\", type text}, {\"Column38\", type any}, {\"Column39\", type any}, {\"Column40\", type any}, {\"Column41\", type any}, {\"Column42\", type any}, {\"Column43\", type any}, {\"Column44\", type any}, {\"Column45\", type any}, {\"Column46\", type any}, {\"Column47\", type any}}),",
                 "    #\"Linhas Superiores Removidas\" = Table.Skip(#\"Tipo Alterado\",10),",
