@@ -1,0 +1,51 @@
+table yTB_DIM
+	lineageTag: ceb2cd75-1cd1-4cda-a1ae-cef09fd4d284
+
+	column yTB_DIM
+		lineageTag: a83510e3-8839-4377-99e3-3df5f9eba080
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'yTB_DIM Pedido'
+
+		relatedColumnDetails
+			groupByColumn: 'yTB_DIM Campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'yTB_DIM Campos'
+		isHidden
+		lineageTag: 9c9b7e49-1601-4010-8c00-07253ca5154c
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'yTB_DIM Pedido'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "kind": 2,
+				  "version": 3
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'yTB_DIM Pedido'
+		isHidden
+		formatString: 0
+		lineageTag: 6d3502df-7392-4ce4-88bf-e079736db9d8
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition yTB_DIM = calculated
+		mode: import
+		source =
+				{
+				    ("Cliente", NAMEOF('Dados'[Cliente 1]), 0),
+				    ("Fornecedor", NAMEOF('Dados'[Fornecedor]), 1),
+				    ("Data", NAMEOF('Dados'[Data]), 2),
+				    ("NomTipo", NAMEOF('Tipo'[NomTipo]), 3),
+				    ("NomTipo", NAMEOF('Tipo_Fornecedor'[NomTipo]), 4)
+				}
+
+	annotation PBI_Id = bd13c8c2c9fc400b993005de673da5bb
+

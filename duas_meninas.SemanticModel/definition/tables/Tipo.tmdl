@@ -1,0 +1,38 @@
+table Tipo
+	lineageTag: 90c31d29-afc5-47ec-b15f-a61159c8e35b
+
+	column Cód_1
+		dataType: int64
+		formatString: 0
+		lineageTag: a1f7f983-52cd-47cb-87f1-4b4a7305a488
+		summarizeBy: none
+		sourceColumn: Cód_1
+
+		annotation SummarizationSetBy = Automatic
+
+	column NomTipo
+		dataType: string
+		lineageTag: bcba9c4d-8685-49ee-98a0-5be370d5ef3f
+		summarizeBy: none
+		sourceColumn: NomTipo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Tipo = m
+		mode: import
+		queryGroup: Dimensao
+		source =
+				let
+				    Fonte = Dados,
+				    #"Outras Colunas Removidas" = Table.SelectColumns(Fonte,{"Cód_1"}),
+				    #"Duplicatas Removidas" = Table.Distinct(#"Outras Colunas Removidas"),
+				    #"Linhas Classificadas" = Table.Sort(#"Duplicatas Removidas",{{"Cód_1", Order.Ascending}}),
+				    #"Coluna Condicional Adicionada" = Table.AddColumn(#"Linhas Classificadas", "NomTipo", each if [Cód_1] = 1 then "Boi Vivo" else if [Cód_1] = 2 then "Boi Compra Carcaças" else if [Cód_1] = 3 then "Boi Compra Carne" else if [Cód_1] = 4 then "Vaquinha Viva" else if [Cód_1] = 5 then "Vaquinha Compra Carcaças" else if [Cód_1] = 6 then "Vaquinha Compra Carne" else "Tipo Não Especificado"),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Coluna Condicional Adicionada",{{"NomTipo", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

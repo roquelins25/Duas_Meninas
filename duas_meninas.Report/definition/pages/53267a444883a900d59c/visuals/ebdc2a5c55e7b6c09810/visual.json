@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
   "name": "ebdc2a5c55e7b6c09810",
   "position": {
-    "x": 226.99507389162562,
-    "y": 367.98029556650249,
+    "x": 394.19469026548677,
+    "y": 368.24456958970234,
     "z": 8000,
-    "height": 337.83251231527095,
-    "width": 1043.6453201970444,
+    "height": 337.35156878519712,
+    "width": 876.1255028157683,
     "tabOrder": 15000
   },
   "visual": {
@@ -44,7 +44,8 @@
               },
               "queryRef": "Dados.Fornecedor",
               "nativeQueryRef": "Fornecedor",
-              "active": false
+              "active": false,
+              "displayName": "Fornecedor"
             },
             {
               "field": {
@@ -54,12 +55,61 @@
                       "Entity": "Dados"
                     }
                   },
-                  "Property": "Column5"
+                  "Property": "Data"
                 }
               },
-              "queryRef": "Dados.Column5",
-              "nativeQueryRef": "Column5",
-              "active": false
+              "queryRef": "Dados.Data",
+              "nativeQueryRef": "Data",
+              "active": false,
+              "displayName": "Data"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Tipo"
+                    }
+                  },
+                  "Property": "NomTipo"
+                }
+              },
+              "queryRef": "Tipo.NomTipo",
+              "nativeQueryRef": "NomTipo",
+              "active": false,
+              "displayName": "NomTipo"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Tipo_Fornecedor"
+                    }
+                  },
+                  "Property": "NomTipo"
+                }
+              },
+              "queryRef": "Tipo_Fornecedor.NomTipo",
+              "nativeQueryRef": "NomTipo1",
+              "active": false,
+              "displayName": "NomTipo"
+            }
+          ],
+          "fieldParameters": [
+            {
+              "parameterExpr": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "yTB_DIM"
+                    }
+                  },
+                  "Property": "yTB_DIM"
+                }
+              },
+              "index": 0,
+              "length": 5
             }
           ]
         },
@@ -216,26 +266,25 @@
               "Dados.Fornecedor"
             ],
             "isCollapsed": true,
-            "identityKeys": [
-              {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Dados"
-                    }
-                  },
-                  "Property": "Fornecedor"
-                }
-              }
-            ],
             "isPinned": true
           },
           {
             "queryRefs": [
-              "Dados.Column5"
+              "Dados.Data"
             ],
-            "isCollapsed": true,
-            "isPinned": true
+            "isCollapsed": true
+          },
+          {
+            "queryRefs": [
+              "Tipo.NomTipo"
+            ],
+            "isCollapsed": true
+          },
+          {
+            "queryRefs": [
+              "Tipo_Fornecedor.NomTipo"
+            ],
+            "isCollapsed": true
           }
         ],
         "root": {}
@@ -264,6 +313,13 @@
                   "Value": "'''Segoe UI Semibold'', wf_segoe-ui_semibold, helvetica, arial, sans-serif'"
                 }
               }
+            },
+            "bandedRowHeaders": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
             }
           }
         }
@@ -282,6 +338,13 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -316,6 +379,35 @@
             }
           }
         }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "282.3948869269713D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Dados.Cliente 1"
+          }
+        }
+      ],
+      "rowHeaders": [
+        {
+          "properties": {
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -331,26 +423,32 @@
             }
           }
         }
+      ],
+      "visualTooltip": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "section": {
+              "expr": {
+                "Literal": {
+                  "Value": "'49bc7db7e96a74396288'"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "drillFilterOtherVisuals": true
   },
   "filterConfig": {
     "filters": [
-      {
-        "name": "78a0d6f008d195b42b58",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Dados"
-              }
-            },
-            "Property": "Cliente 1"
-          }
-        },
-        "type": "Categorical"
-      },
       {
         "name": "da37678edab7c9b6bf87",
         "field": {
@@ -420,34 +518,6 @@
           }
         },
         "type": "Advanced"
-      },
-      {
-        "name": "fc231752ec889a216fc0",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Dados"
-              }
-            },
-            "Property": "Fornecedor"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "572c9dbd7563f78481ac",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Dados"
-              }
-            },
-            "Property": "Column5"
-          }
-        },
-        "type": "Categorical"
       }
     ]
   }

@@ -1,0 +1,200 @@
+table Dados
+	lineageTag: 3a24c970-aa08-452d-aaba-f0689a25e65e
+
+	column Check
+		dataType: int64
+		formatString: 0
+		lineageTag: f2782257-0a73-4cf7-8597-288115bead11
+		summarizeBy: sum
+		sourceColumn: Check
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cód
+		dataType: int64
+		formatString: 0
+		lineageTag: 65ef8cb5-8cc6-4f22-9d57-269692c084d9
+		summarizeBy: none
+		sourceColumn: Cód
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fornecedor
+		dataType: string
+		lineageTag: e30b9856-51f1-4663-b50d-8943ce05e7e4
+		summarizeBy: none
+		sourceColumn: Fornecedor
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cliente
+		dataType: string
+		lineageTag: cdf02bc3-4fe2-48cb-8c85-5570dd70d1fe
+		summarizeBy: none
+		sourceColumn: Cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cliente 1'
+		dataType: string
+		lineageTag: 513d09e9-3a0d-4b66-bc4c-77cddaf94773
+		summarizeBy: none
+		sourceColumn: Cliente 1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cód Cliente 1'
+		dataType: int64
+		formatString: 0
+		lineageTag: aa731dc3-a8fe-4e05-8cf0-b6cf0db4c3f4
+		summarizeBy: sum
+		sourceColumn: Cód Cliente 1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data Emissão NF'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 7cfa6e2d-d5d8-471b-8cdd-901935a679af
+		summarizeBy: none
+		sourceColumn: Data Emissão NF
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Receita (R$)'
+		dataType: double
+		lineageTag: 3910b77b-ad02-4327-bcf3-368f436d7970
+		summarizeBy: sum
+		sourceColumn: Receita (R$)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Custo sobre as Vendas (R$)'
+		dataType: double
+		lineageTag: 74ddb36d-9e02-4eda-8cff-1eebc6199169
+		summarizeBy: sum
+		sourceColumn: Custo sobre as Vendas (R$)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'PMV (R$/Kg)'
+		dataType: double
+		lineageTag: 667ba6fc-8f27-4f17-864e-49ced7280b55
+		summarizeBy: sum
+		sourceColumn: PMV (R$/Kg)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'MC (R$)'
+		dataType: double
+		lineageTag: 44ee0de9-eb80-499d-b07b-69e188aa6e41
+		summarizeBy: sum
+		sourceColumn: MC (R$)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Cód_1
+		dataType: int64
+		formatString: 0
+		lineageTag: 7efd1904-0799-4a53-82d2-495864b86837
+		summarizeBy: none
+		sourceColumn: Cód_1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Miúdos (R$)'
+		dataType: double
+		lineageTag: 9795dcd4-d3bf-4267-af57-cebbed648de5
+		summarizeBy: sum
+		sourceColumn: Miúdos (R$)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'MC com Miúdo (R$)'
+		dataType: double
+		lineageTag: 1f604184-15b7-41b6-b5eb-0a9091056284
+		summarizeBy: sum
+		sourceColumn: MC com Miúdo (R$)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Boi
+		dataType: double
+		lineageTag: d657b5e8-f181-43ec-b3e9-2b0557f16ef2
+		summarizeBy: sum
+		sourceColumn: Boi
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Data
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 8a7b51e3-082b-4656-a009-c1593f347755
+		summarizeBy: none
+		sourceColumn: Data
+
+		variation Variation
+			isDefault
+			relationship: a88a3525-7010-4477-af67-5a210df33d9c
+			defaultHierarchy: LocalDateTable_ca82ad26-47ec-4c64-a5ad-f27d22f3ce48.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'P Compra      (R$/Kg)'
+		dataType: double
+		lineageTag: 0afdf95f-78ea-4607-96fb-528e3b249fbf
+		summarizeBy: sum
+		sourceColumn: P Compra      (R$/Kg)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Placa
+		dataType: string
+		lineageTag: 0fa374e8-9bdf-4dd0-a74b-4c3093c18eae
+		summarizeBy: none
+		sourceColumn: Placa
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dados = m
+		mode: import
+		queryGroup: Fato
+		source =
+				let
+				    Fonte = Excel.Workbook(Web.Contents(""& xPlanilha &""), null, true),
+				    Dados_Sheet = Fonte{[Item="Dados",Kind="Sheet"]}[Data],
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Dados_Sheet,{{"Column1", type any}, {"Column2", type text}, {"Column3", type text}, {"Column4", type any}, {"Column5", type any}, {"Column6", type any}, {"Column7", type text}, {"Column8", type any}, {"Column9", type any}, {"Column10", type text}, {"Column11", type any}, {"Column12", type any}, {"Column13", type any}, {"Column14", type any}, {"Column15", type any}, {"Column16", type any}, {"Column17", type any}, {"Column18", type any}, {"Column19", type any}, {"Column20", type any}, {"Column21", type any}, {"Column22", type any}, {"Column23", type any}, {"Column24", type any}, {"Column25", type any}, {"Column26", type any}, {"Column27", type text}, {"Column28", type any}, {"Column29", type any}, {"Column30", type text}, {"Column31", type text}, {"Column32", type text}, {"Column33", type any}, {"Column34", type text}, {"Column35", type any}, {"Column36", type any}, {"Column37", type text}, {"Column38", type any}, {"Column39", type any}, {"Column40", type any}, {"Column41", type any}, {"Column42", type any}, {"Column43", type any}, {"Column44", type any}, {"Column45", type any}, {"Column46", type any}, {"Column47", type any}}),
+				    #"Linhas Superiores Removidas" = Table.Skip(#"Tipo Alterado",10),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"Linhas Superiores Removidas", [PromoteAllScalars=true]),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"Check", Int64.Type}, {"Mês/Ano", type date}, {"Cód", Int64.Type}, {"Column5", type date}, {"Placa", type text}, {"Jair", type text}, {"Fornecedor", type text}, {"Cód_1", Int64.Type}, {"Vaca", type text}, {"Peso vivo (Kg)", Int64.Type}, {"P Compra      (R$/Kg)", type number}, {"Custo Total (R$)", type number}, {"Carcaça (Kg)", type number}, {"Diferença Custo Abatido Médio", type number}, {"Se ""ERR"" conferir ", type text}, {"CTO Corrig", type number}, {"Brinco", Int64.Type}, {"Peso Total Real da Carne (Kg)", type number}, {"Carcaça (Kg) dos bois com peso de Carne", type number}, {"Carne (Kg) dos bois com peso de Carne", type number}, {"Rendimento (%)", type any}, {"Data Emissão NF", type date}, {"Cód Cliente 1", Int64.Type}, {"PMV (R$/Kg)", type number}, {"Peso Real da Carne (Kg)", type number}, {"Cliente 1", type text}, {"Comissão (R$/Kg)", type number}, {"Custo sobre o PMV (%)", type number}, {"Cód Cliente 2", type text}, {"PMV (R$/Kg)_2", type text}, {"Peso Real da Carne (Kg)_3", type text}, {"Diferença deve ser Zero", Int64.Type}, {"Cliente 2", type text}, {"Comissão (R$/Kg)_4", Int64.Type}, {"Custo sobre PMV (%)", Int64.Type}, {"Cliente", type text}, {"PMV (R$/Kg)_5", type number}, {"Diferença Preço Médio de Venda", type number}, {"Receita (R$)", type number}, {"Custo sobre as Vendas (R$)", type number}, {"MC (R$)", type number}, {"MC (%)", type number}, {"Miúdos (R$)", type number}, {"MC com Miúdo (R$)", type number}, {"Boi", type number}, {"Column47", type any}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Tipo Alterado1", each ([Check] = 3)),
+				    #"Outras Colunas Removidas" = Table.SelectColumns(#"Linhas Filtradas",{"Check", "Cód", "Column5", "Placa", "Fornecedor", "Cód_1", "P Compra      (R$/Kg)", "Data Emissão NF", "Cód Cliente 1", "PMV (R$/Kg)", "Cliente 1", "Cliente", "Receita (R$)", "Custo sobre as Vendas (R$)", "MC (R$)", "Miúdos (R$)", "MC com Miúdo (R$)", "Boi"}),
+				    #"Linhas Filtradas1" = Table.SelectRows(#"Outras Colunas Removidas", each [Check] <> null and [Check] <> ""),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Linhas Filtradas1",{{"Column5", "Data"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -137,6 +137,16 @@
             "width": 234
           },
           "zIndex": 0
+        },
+        {
+          "location": {},
+          "nodeIndex": "yTB_DIM",
+          "nodeLineageTag": "ceb2cd75-1cd1-4cda-a1ae-cef09fd4d284",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "Todas as tabelas",

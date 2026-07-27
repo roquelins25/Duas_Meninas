@@ -1,0 +1,44 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup Fato
+
+	annotation PBI_QueryGroupOrder = 1
+
+queryGroup Dimensao
+
+	annotation PBI_QueryGroupOrder = 2
+
+queryGroup Parametros
+
+	annotation PBI_QueryGroupOrder = 0
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Tipo","Clientes","Dados","_Medidas","Tipo_Fornecedor","DataAtualizacao","TB_Senha","xPlanilha"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Clientes
+ref table Dados
+ref table DateTableTemplate_31edbcdc-cf85-44c8-a51d-5a5137d24893
+ref table 'CALENDARIO DAX'
+ref table _Medidas
+ref table Tipo
+ref table Tipo_Fornecedor
+ref table xParametro
+ref table DataAtualizacao
+ref table LocalDateTable_3dee75d9-45e9-4a07-bdd0-3e90b67cc38e
+ref table xSenha
+ref table TB_Senha
+ref table LocalDateTable_ca82ad26-47ec-4c64-a5ad-f27d22f3ce48
+ref table LocalDateTable_349de0b8-91be-463a-962d-b70d7c45dd3d
+ref table yTB_DIM
+
+ref cultureInfo pt-BR
+

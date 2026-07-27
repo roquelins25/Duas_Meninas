@@ -1,0 +1,9 @@
+/// Link da Planilha
+expression xPlanilha = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQUSjly5ENSmrCIp3tU7bFUuDjKY6zgv4OOiBvThznPAPinAP92IVhx9J-ZEfKerw/pub?output=xlsx" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 6462bb75-d340-4f37-8f1e-0fd342a78784
+	queryGroup: Parametros
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Text
+

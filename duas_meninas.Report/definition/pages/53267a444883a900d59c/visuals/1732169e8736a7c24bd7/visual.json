@@ -29,6 +29,21 @@
               "queryRef": "CALENDARIO DAX.Ano-Mes",
               "nativeQueryRef": "Ano-Mes",
               "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CALENDARIO DAX"
+                    }
+                  },
+                  "Property": "Dia"
+                }
+              },
+              "queryRef": "CALENDARIO DAX.Dia",
+              "nativeQueryRef": "Dia",
+              "active": true
             }
           ]
         },

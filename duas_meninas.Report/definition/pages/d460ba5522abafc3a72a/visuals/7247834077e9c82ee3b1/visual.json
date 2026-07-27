@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
   "name": "7247834077e9c82ee3b1",
   "position": {
-    "x": 234.08866995073893,
-    "y": 360,
+    "x": 234.52471961367246,
+    "y": 359.51866358359678,
     "z": 8000,
-    "height": 348.4729064039409,
-    "width": 1020.5911330049261,
+    "height": 349.20988469947935,
+    "width": 1020.5691095276296,
     "tabOrder": 15000
   },
   "visual": {
@@ -30,36 +30,22 @@
               "nativeQueryRef": "Cliente",
               "active": true,
               "displayName": "Cliente"
-            },
+            }
+          ],
+          "fieldParameters": [
             {
-              "field": {
+              "parameterExpr": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Dados"
+                      "Entity": "yTB_DIM"
                     }
                   },
-                  "Property": "Fornecedor"
+                  "Property": "yTB_DIM"
                 }
               },
-              "queryRef": "Dados.Fornecedor",
-              "nativeQueryRef": "Fornecedor",
-              "active": false
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Dados"
-                    }
-                  },
-                  "Property": "Column5"
-                }
-              },
-              "queryRef": "Dados.Column5",
-              "nativeQueryRef": "Column5",
-              "active": false
+              "index": 0,
+              "length": 1
             }
           ]
         },
@@ -158,61 +144,6 @@
         ]
       }
     },
-    "expansionStates": [
-      {
-        "roles": [
-          "Rows"
-        ],
-        "levels": [
-          {
-            "queryRefs": [
-              "Dados.Cliente 1"
-            ],
-            "isCollapsed": true,
-            "identityKeys": [
-              {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Dados"
-                    }
-                  },
-                  "Property": "Cliente 1"
-                }
-              }
-            ],
-            "isPinned": true
-          },
-          {
-            "queryRefs": [
-              "Dados.Fornecedor"
-            ],
-            "isCollapsed": true,
-            "identityKeys": [
-              {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Dados"
-                    }
-                  },
-                  "Property": "Fornecedor"
-                }
-              }
-            ],
-            "isPinned": true
-          },
-          {
-            "queryRefs": [
-              "Dados.Column5"
-            ],
-            "isCollapsed": true,
-            "isPinned": true
-          }
-        ],
-        "root": {}
-      }
-    ],
     "objects": {
       "grid": [
         {

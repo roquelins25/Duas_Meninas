@@ -1,0 +1,21 @@
+function fxFormatNumber = ```
+		
+				( xNumber: expr ) =>
+				    VAR _Formato = 
+				    SWITCH(
+				        TRUE(),
+				        ABS( xNumber ) >= 1000000, "R$ #,#0,,M",
+				        ABS( xNumber ) >= 1000, "R$ #,#0,K",
+				        "R$ #,#0.00" )
+				    VAR _Formato2 = 
+				    SWITCH(
+				        TRUE(),
+				        ABS( xNumber ) >= 1000000, "#,#0,,.00M;-#,#0,,M",
+				        ABS( xNumber ) >= 1000, "#,#0,.00K;-#,#0,K",
+				        "#,#0.00;-#,#0.00" )
+				    VAR _Formato3 =   "R$ #.##"  
+				    RETURN
+				    _Formato2
+		```
+	lineageTag: eb245c84-ed7e-47e0-8a46-a9491a57282b
+

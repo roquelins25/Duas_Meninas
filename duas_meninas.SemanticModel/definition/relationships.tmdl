@@ -1,0 +1,27 @@
+relationship AutoDetected_eae4c2b2-cdf8-466b-b479-220d1cda4979
+	fromColumn: Dados.Cód
+	toColumn: Tipo_Fornecedor.Cód
+
+relationship AutoDetected_89b71dea-fde3-41bf-a4a3-ba151c18c959
+	fromColumn: Dados.Cód_1
+	toColumn: Tipo.Cód_1
+
+relationship fc87c2eb-b216-40cb-a6ac-4da9e34e62c1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DataAtualizacao.'data atualizada'
+	toColumn: LocalDateTable_3dee75d9-45e9-4a07-bdd0-3e90b67cc38e.Date
+
+relationship a88a3525-7010-4477-af67-5a210df33d9c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Dados.Data
+	toColumn: LocalDateTable_ca82ad26-47ec-4c64-a5ad-f27d22f3ce48.Date
+
+relationship 7a271270-8ac7-4d4f-ba75-b7af437298a5
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'CALENDARIO DAX'.Date
+	toColumn: LocalDateTable_349de0b8-91be-463a-962d-b70d7c45dd3d.Date
+
+relationship 412a5f18-a0f8-1736-34f7-0afc338fb751
+	fromColumn: Dados.'Data Emissão NF'
+	toColumn: 'CALENDARIO DAX'.Date
+
